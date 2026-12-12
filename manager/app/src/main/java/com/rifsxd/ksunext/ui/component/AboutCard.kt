@@ -109,6 +109,37 @@ private fun AboutCardContent() {
                         fontSize = 14.sp
                     )
                 )
+
+                Spacer(modifier = Modifier.height(4.dp))
+
+                val abWebsite = stringResource(id = R.string.about_ab_website)
+                val abWebsiteAnnotated = buildAnnotatedString {
+                    withLink(
+                        LinkAnnotation.Url(
+                            url = abWebsite,
+                            styles = TextLinkStyles(
+                                style = SpanStyle(
+                                    color = MaterialTheme.colorScheme.primary,
+                                    textDecoration = TextDecoration.Underline
+                                ),
+                                pressedStyle = SpanStyle(
+                                    color = MaterialTheme.colorScheme.primary,
+                                    background = MaterialTheme.colorScheme.secondaryContainer,
+                                    textDecoration = TextDecoration.Underline
+                                )
+                            )
+                        )
+                    ) {
+                        append(stringResource(id = R.string.about_ab_website_label))
+                    }
+                }
+                Text(
+                    text = abWebsiteAnnotated,
+                    style = TextStyle(
+                        fontSize = 14.sp,
+                        fontWeight = FontWeight.SemiBold
+                    )
+                )
             }
         }
     }
