@@ -568,6 +568,10 @@ class MainActivity : FragmentActivity() {
 
             AppLockOverlay(amoledModeState.value)
 
+            KernelSUTheme(amoledMode = amoledModeState.value) {
+                com.rifsxd.ksunext.ui.component.AbBrandingPopup()
+            }
+
         } } // Box & setContent
     } // onCreate
 
